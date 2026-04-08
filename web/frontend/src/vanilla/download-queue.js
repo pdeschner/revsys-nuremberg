@@ -20,7 +20,10 @@ var DownloadRequest = function (url, element) {
     }
   };
 };
-DownloadRequest.enableXHR = true;
+// Default to plain <img src> loading instead of XHR-with-blob, since blob XHRs
+// force CORS preflights that the public S3 bucket doesn't satisfy. The XHR path
+// is only needed for jsPDF export, which we accept as broken in this setup.
+DownloadRequest.enableXHR = false;
 DownloadRequest.failures = 0;
 
 DownloadRequest.prototype = {
