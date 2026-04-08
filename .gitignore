@@ -15,6 +15,7 @@ nuremberg_dev.db
 */**/.t
 .t/
 dist/
+node_modules/
 dumps/.*
 dumps/new
 dumps/old
