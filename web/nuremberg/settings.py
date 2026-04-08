@@ -245,8 +245,19 @@ if LOCAL_DEVELOPMENT:
     # Absolute filesystem path to the directory that will hold user-uploaded files.
     MEDIA_ROOT = os.path.abspath(os.path.join(BASE_DIR, "media"))
     MEDIA_URL = "/media/"
-    MEDIA_URL = (
-        "https://sfo2.digitaloceanspaces.com/harvard-law-library-nuremberg-transcripts/"
+
+    # Local dev: serve document page images from a real public AWS S3 bucket
+    # via DocumentStorage (see core/storages.py). All other file storage stays
+    # on the local filesystem. Override any of these via env vars as needed.
+    DOCUMENTS_BUCKET = env("DOCUMENTS_BUCKET", default="nuremberg-jpgs")
+    DOCUMENTS_S3_LOCATION = env("DOCUMENTS_S3_LOCATION", default="all_nuremberg_images")
+    DOCUMENTS_AWS_S3_REGION_NAME = env(
+        "DOCUMENTS_AWS_S3_REGION_NAME", default="us-east-1"
+    )
+    # Force the real AWS S3 endpoint for DocumentStorage even if the prod
+    # block above set AWS_S3_ENDPOINT_URL to DigitalOcean Spaces.
+    DOCUMENTS_AWS_S3_ENDPOINT_URL = env(
+        "DOCUMENTS_AWS_S3_ENDPOINT_URL", default=None
     )
     LOGGING["loggers"]["nuremberg"] = {
         "handlers": ["console"],
